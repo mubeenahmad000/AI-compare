@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<title>AI Compare</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>AI Compare</h1>
+  <div class="hbtns">
+    <button id="btnHistory" class="ghost">History</button>
+    <button id="btnSettings" class="ghost">Settings</button>
+  </div>
+</header>
+
+<main>
+  <section class="composer">
+    <textarea id="prompt" rows="4" placeholder="Ask anything. Every selected AI will answer side by side…"></textarea>
+    <div id="chips" class="chips"></div>
+    <div class="row">
+      <button id="btnModels" class="ghost">Choose AIs</button>
+      <button id="btnSend" class="primary">Ask all</button>
+    </div>
+  </section>
+  <section id="results" class="results"></section>
+</main>
+
+<dialog id="dlgSettings">
+  <h2>Settings</h2>
+  <label>OpenRouter API key
+    <input id="keyInput" type="password" autocomplete="off" placeholder="sk-or-v1-…">
+  </label>
+  <p class="hint">Stored only on this device, never in the code. Get a key at
+    <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a>.
+    Models marked <b>Free</b> cost nothing (with daily limits). Other models use your OpenRouter credit.</p>
+  <div class="row">
+    <button id="btnClearHist" class="ghost danger">Clear history</button>
+    <button id="btnSaveKey" class="primary">Save</button>
+  </div>
+  <button class="close" data-close>✕</button>
+</dialog>
+
+<dialog id="dlgModels">
+  <h2>Choose AIs</h2>
+  <div class="row wrap">
+    <button id="btnAutoFree" class="ghost">Auto-pick free</button>
+    <button id="btnAutoPaid" class="ghost">Auto-pick newest</button>
+    <button id="btnNone" class="ghost">Clear</button>
+  </div>
+  <p class="hint">Auto-pick chooses the newest model from each big lab (OpenAI, Google, Anthropic, xAI, DeepSeek, Meta, Mistral, Qwen, Moonshot). “Newest” skips very expensive models.</p>
+  <input id="modelSearch" type="search" placeholder="Search (gpt, claude, grok, deepseek…)">
+  <label class="check"><input type="checkbox" id="freeOnly"> Free models only</label>
+  <div id="modelList" class="mlist"></div>
+  <button class="close" data-close>Done</button>
+</dialog>
+
+<dialog id="dlgHistory">
+  <h2>History</h2>
+  <div id="histList"></div>
+  <button class="close" data-close>✕</button>
+</dialog>
+
+<div id="toast" class="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

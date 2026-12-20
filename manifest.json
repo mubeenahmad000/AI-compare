@@ -1,0 +1,14 @@
+{
+  "name": "AI Compare",
+  "short_name": "AI Compare",
+  "description": "Ask once, see answers from ChatGPT, Gemini, Claude, DeepSeek, Grok and more side by side.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f1115",
+  "theme_color": "#0f1115",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
